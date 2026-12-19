@@ -142,6 +142,7 @@ export const FAQS = [
 ] as const;
 
 export const PROBLEMS = [
+  // Lớp 6 (5 câu)
   {
     grade: "Lớp 6",
     prompt: "Tính giá trị của biểu thức",
@@ -159,6 +160,32 @@ export const PROBLEMS = [
     acceptedAnswers: ["5", "x=5"],
   },
   {
+    grade: "Lớp 6",
+    prompt: "Tính nhanh",
+    latex: "25 × 17 × 4",
+    hint: "Nhóm 25 × 4 = 100 trước khi nhân với 17.",
+    answer: "1700",
+    acceptedAnswers: ["1700", "1.700", "1,700"],
+  },
+  {
+    grade: "Lớp 6",
+    prompt: "Tìm ước chung lớn nhất ƯCLN(18, 24)",
+    latex: "ƯCLN(18, 24) = ?",
+    hint: "Số lớn nhất cùng chia hết cả 18 và 24.",
+    answer: "6",
+    acceptedAnswers: ["6"],
+  },
+  {
+    grade: "Lớp 6",
+    prompt: "Tính chu vi hình chữ nhật có chiều dài 8 cm, rộng 5 cm",
+    latex: "P = (8 + 5) × 2",
+    hint: "Chu vi = (dài + rộng) × 2.",
+    answer: "26 cm",
+    acceptedAnswers: ["26", "26cm"],
+  },
+
+  // Lớp 7 (5 câu)
+  {
     grade: "Lớp 7",
     prompt: "Giải phương trình",
     latex: "2x − 5 = 11",
@@ -174,6 +201,32 @@ export const PROBLEMS = [
     answer: "17",
     acceptedAnswers: ["17"],
   },
+  {
+    grade: "Lớp 7",
+    prompt: "Tìm x trong tỉ lệ thức",
+    latex: "x / 6 = 5 / 3",
+    hint: "Nhân chéo: 3x = 6 × 5.",
+    answer: "x = 10",
+    acceptedAnswers: ["10", "x=10"],
+  },
+  {
+    grade: "Lớp 7",
+    prompt: "Tam giác ABC có góc A = 50°, góc B = 60°. Tính góc C",
+    latex: "Â + B̂ + Ĉ = 180°",
+    hint: "Tổng ba góc trong một tam giác luôn bằng 180°.",
+    answer: "70°",
+    acceptedAnswers: ["70", "70°", "70do"],
+  },
+  {
+    grade: "Lớp 7",
+    prompt: "Tính giá trị tuyệt đối",
+    latex: "|−12| + |5 − 9|",
+    hint: "Giá trị tuyệt đối của một số âm là số đối dương của nó.",
+    answer: "16",
+    acceptedAnswers: ["16"],
+  },
+
+  // Lớp 8 (5 câu)
   {
     grade: "Lớp 8",
     prompt: "Rút gọn",
@@ -191,6 +244,32 @@ export const PROBLEMS = [
     acceptedAnswers: ["(x-3)(x+3)", "(x+3)(x-3)"],
   },
   {
+    grade: "Lớp 8",
+    prompt: "Tính nhanh không dùng máy tính",
+    latex: "101² − 1",
+    hint: "Dùng hằng đẳng thức a² − b² = (a − b)(a + b).",
+    answer: "10200",
+    acceptedAnswers: ["10200", "10.200", "10,200"],
+  },
+  {
+    grade: "Lớp 8",
+    prompt: "Tam giác vuông có hai cạnh góc vuông 6 cm và 8 cm. Tính cạnh huyền",
+    latex: "c² = 6² + 8²",
+    hint: "Áp dụng định lý Pythagore.",
+    answer: "10 cm",
+    acceptedAnswers: ["10", "10cm"],
+  },
+  {
+    grade: "Lớp 8",
+    prompt: "Giải phương trình bậc nhất",
+    latex: "4(x − 2) = 12",
+    hint: "Chia hai vế cho 4 trước, rồi cộng thêm 2.",
+    answer: "x = 5",
+    acceptedAnswers: ["5", "x=5"],
+  },
+
+  // Lớp 9 (5 câu)
+  {
     grade: "Lớp 9",
     prompt: "Cho f(x) = 2x − 3. Tính",
     latex: "f(5)",
@@ -207,6 +286,32 @@ export const PROBLEMS = [
     acceptedAnswers: ["11"],
   },
   {
+    grade: "Lớp 9",
+    prompt: "Giải phương trình chứa căn",
+    latex: "√(x − 2) = 3",
+    hint: "Bình phương hai vế (với điều kiện x ≥ 2).",
+    answer: "x = 11",
+    acceptedAnswers: ["11", "x=11"],
+  },
+  {
+    grade: "Lớp 9",
+    prompt: "Cho sin α = 3/5 (góc nhọn). Tính cos α",
+    latex: "sin²α + cos²α = 1",
+    hint: "cos²α = 1 − (3/5)² = 16/25.",
+    answer: "4/5  (hay 0,8)",
+    acceptedAnswers: ["4/5", "0.8", "0,8"],
+  },
+  {
+    grade: "Lớp 9",
+    prompt: "Đường tròn tâm O bán kính R = 5 cm có đường kính bằng bao nhiêu?",
+    latex: "d = 2R",
+    hint: "Đường kính gấp đôi bán kính.",
+    answer: "10 cm",
+    acceptedAnswers: ["10", "10cm"],
+  },
+
+  // Vào 10 (5 câu)
+  {
     grade: "Vào 10",
     prompt: "Tìm tổng hai nghiệm của phương trình",
     latex: "x² − 7x + 10 = 0",
@@ -221,6 +326,30 @@ export const PROBLEMS = [
     hint: "Hai đường thẳng song song khi hệ số góc bằng nhau (a = a') và tung độ gốc khác nhau.",
     answer: "m = 3",
     acceptedAnswers: ["3", "m=3"],
+  },
+  {
+    grade: "Vào 10",
+    prompt: "Tìm tích hai nghiệm của phương trình",
+    latex: "2x² − 5x − 6 = 0",
+    hint: "Theo hệ thức Vi-ét: x₁ · x₂ = c/a.",
+    answer: "−3",
+    acceptedAnswers: ["-3", "x1*x2=-3", "x1x2=-3"],
+  },
+  {
+    grade: "Vào 10",
+    prompt: "Tìm điều kiện xác định của biểu thức",
+    latex: "√(2x − 6)",
+    hint: "Biểu thức dưới dấu căn bậc hai phải lớn hơn hoặc bằng 0.",
+    answer: "x ≥ 3",
+    acceptedAnswers: ["x>=3", "x≥3"],
+  },
+  {
+    grade: "Vào 10",
+    prompt: "Tứ giác ABCD nội tiếp đường tròn có góc A = 75°. Tính góc đối C",
+    latex: "Â + Ĉ = 180°",
+    hint: "Tổng hai góc đối của tứ giác nội tiếp luôn bằng 180°.",
+    answer: "105°",
+    acceptedAnswers: ["105", "105°", "105do"],
   },
 ] as const;
 

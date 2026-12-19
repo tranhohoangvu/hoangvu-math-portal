@@ -16,6 +16,7 @@ import { EnrollForm } from "@/components/enroll-form";
 import { FloatingContact } from "@/components/floating-contact";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
+import { Reveal } from "@/components/reveal";
 import { TodayProblem } from "@/components/today-problem";
 import { Button } from "@/components/ui/button";
 import { FAQS, PROGRAMS, SCHEDULE_NOTE, SITE, TEACHER_INFO, TESTIMONIALS } from "@/lib/site";
@@ -35,13 +36,27 @@ function Home() {
       <Nav />
       <Hero />
       <GoldRibbon />
-      <Why />
-      <Teacher />
-      <Programs onSelectProgram={handleSelectProgram} />
-      <TodayProblem />
-      <Testimonials />
-      <EnrollSection selectedProgram={selectedProgram} />
-      <Place />
+      <Reveal>
+        <Why />
+      </Reveal>
+      <Reveal>
+        <Teacher />
+      </Reveal>
+      <Reveal>
+        <Programs onSelectProgram={handleSelectProgram} />
+      </Reveal>
+      <Reveal>
+        <TodayProblem />
+      </Reveal>
+      <Reveal>
+        <Testimonials />
+      </Reveal>
+      <Reveal>
+        <EnrollSection selectedProgram={selectedProgram} />
+      </Reveal>
+      <Reveal>
+        <Place />
+      </Reveal>
       <Footer />
       <FloatingContact />
     </div>
