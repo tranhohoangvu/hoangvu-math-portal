@@ -18,9 +18,12 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 
 - [x] **Nâng cấp Form Đăng ký & Tích hợp QR Zalo**
   - *Mô tả*: 
-    - Hiển thị thêm **Mã QR Zalo của cô Hoa** ngay cạnh nút Soạn tin nhắn để phụ huynh mở app Zalo quét kết bạn trực tiếp trên máy tính.
+    - Hiển thị thêm **Mã QR Zalo của cô Hoa** (`public/images/zalo-qr.svg` tĩnh offline) ngay cạnh nút Soạn tin nhắn để phụ huynh mở app Zalo quét kết bạn trực tiếp trên máy tính.
     - Bổ sung ô chọn thời gian học mong muốn (*Tối trong tuần / Cuối tuần*).
     - Thêm lựa chọn mục tiêu học tập (*Lấy lại gốc / Nâng cao điểm số / Luyện thi vào 10 / Ôn HSG*).
+
+- [ ] **Kênh nhận đăng ký tự động cho Form (Formspree / Webhook)**
+  - *Mô tả*: Hiện `EnrollForm` lưu nháp vào `localStorage` và tạo mẫu tin nhắn để phụ huynh tự gửi qua Zalo. Sau này có thể tích hợp Formspree (hoặc webhook) để cô Hoa vẫn nhận được thông báo ngay cả khi phụ huynh bấm soạn tin xong nhưng quên bấm gửi Zalo.
 
 - [x] **Nhúng Google Maps tương tác trực tiếp (Embedded Map)**
   - *Mô tả*: Thay vì chỉ có nút bấm mở tab mới, nhúng trực tiếp một khung bản đồ Google Maps tương tác tại mục **Địa chỉ** (Số nhà 65, Thôn 8, Ea Kiết).
@@ -63,6 +66,19 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 
 - [ ] **Thay thế ảnh thực tế**
   - Khi có ảnh chụp thực tế lớp học, góc bàn học và cô Hoa tại Ea Kiết, thay thế dần các ảnh mẫu trong thư mục `public/images/` để tạo cảm giác gần gũi và chân thực nhất.
+
+---
+
+## ⚙️ 4. TỐI ƯU KỸ THUẬT, HIỆU NĂNG & KHẢ NĂNG ĐỌC
+
+- [x] **Tối ưu ảnh `.webp`, QR tĩnh & dọn `dependencies` thừa**
+  - Chuyển đổi các ảnh sang `.webp` + thumbnail avatar `co-hoa-avatar.webp`, dùng QR Zalo tĩnh `zalo-qr.svg`, và gỡ các gói template không dùng trong `package.json`.
+- [x] **SEO, Open Graph & Accessibility**
+  - Bổ sung `og:*` / `twitter:*` dùng `public/og.jpg`, sửa hydration-safe cho `TodayProblem`, hỗ trợ phím `Escape` đóng modal và ẩn menu mobile đúng chuẩn A11y.
+- [ ] **Tinh chỉnh Typography & Căn lề trên màn hình nhỏ**
+  - Ghép cặp thêm một font sans-serif rõ nét cho body/input/label nhỏ bên cạnh `Fraunces` (heading), và thay `text-justify` trên các card hẹp bằng căn trái (`text-left`) để tránh khoảng trắng loang lổ ở tiếng Việt có dấu.
+- [ ] **Tiết chế hiệu ứng chạy liên tục trên Mobile**
+  - Giảm bớt các animation vô hạn chạy đồng thời (`animate-phone-ring`, `animate-fab-shake`, `animate-pulse-ring`, `shimmer-*`, `animate-marquee`) để tiết kiệm pin và mượt hơn trên điện thoại cấu hình thấp.
 
 ---
 

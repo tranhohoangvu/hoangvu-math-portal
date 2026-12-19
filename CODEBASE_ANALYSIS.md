@@ -144,16 +144,16 @@ Chia thành các section rõ ràng theo mạch thuyết phục phụ huynh:
 
 ---
 
-## 6. ĐÁNH GIÁ KỸ THUẬT & ĐỀ XUẤT TIẾP THEO
+## 6. ĐÁNH GIÁ KỸ THUẬT HIỆN TẠI
 
 ### Điểm mạnh
 - Cấu trúc code gọn, tách bạch rõ dữ liệu (`site.ts`) và giao diện (`components/`, `routes/`).
 - TypeScript `strict: true` pass hoàn toàn, ESLint sạch không còn warning, build Client + SSR + Nitro ổn định.
-- Đầy đủ meta Open Graph / Twitter Card, semantic HTML (`aria-label`, `aria-live`, `role="dialog"`, `role="tablist"`), tối ưu ảnh `.webp` kèm `lazy`/`async`.
+- Đầy đủ meta Open Graph / Twitter Card, semantic HTML (`aria-label`, `aria-live`, `role="dialog"`, `role="tablist"`).
+- Tài nguyên ảnh đã tối ưu sang `.webp` kèm `loading="lazy"` / `decoding="async"`, QR Zalo dùng file SVG tĩnh (`public/images/zalo-qr.svg`) không phụ thuộc bên thứ ba.
+- Đã dọn gọn các dependencies thừa từ template ban đầu trong `package.json`.
 
-### Đã hoàn thiện thêm & Đề xuất tương lai
-- [x] **Dọn `dependencies` thừa trong `package.json`**: Đã gỡ 32 gói không sử dụng từ template ban đầu (116 packages trong `node_modules`).
-- [x] **QR Zalo tĩnh offline**: Đã lưu `public/images/zalo-qr.svg` (8.7 KB) và dùng trực tiếp trong `enroll-form.tsx`, `floating-contact.tsx`, không phụ thuộc `api.qrserver.com`.
-- [x] **Dọn ảnh `.jpg` cũ chưa dùng**: Đã xóa các file `.jpg` gốc/thừa trong `public/images/` (giữ lại `og.jpg` và các bản `.webp`).
-- [x] **Mở rộng ngân hàng câu hỏi & hiệu ứng cuộn trang**: Mở rộng lên 25 câu (5 câu/khối từ Lớp 6 đến Vào 10) và thêm `Reveal` (`IntersectionObserver`) cho các section trang chủ.
-- [ ] **Kênh nhận đăng ký tự động (tùy chọn)**: Hiện `EnrollForm` lưu nháp vào `localStorage` và tạo tin nhắn để phụ huynh tự gửi qua Zalo. Nếu sau này muốn nhận đơn tự động kể cả khi phụ huynh quên bấm gửi Zalo, có thể tích hợp Formspree hoặc webhook.
+### Đặc điểm kiến trúc & giới hạn hiện tại
+- **Stateless / Client-only persistence**: Ứng dụng không có database hay backend lưu đơn; `EnrollForm` chỉ lưu nháp vào `localStorage` trên trình duyệt phụ huynh và tạo tin nhắn mẫu để phụ huynh tự gửi qua Zalo.
+- **Typography & căn lề**: Dùng `Fraunces` cho cả heading lẫn body/input, và dùng `text-justify` trên một số card/đoạn văn bản tiếng Việt hẹp.
+- **Ngân hàng câu hỏi tĩnh**: 25 câu hỏi hiện được khai báo trực tiếp trong `src/lib/site.ts`, kiểm tra đáp án bằng so khớp chuỗi chuẩn hóa.
