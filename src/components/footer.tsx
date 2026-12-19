@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
           <Logo tone="cream" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-chalk text-justify">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-chalk">
             Trung tâm Bồi dưỡng Kiến thức {SITE.name} Toán THCS tại Ea Kiết do cô Hồ Thị Hoa (Giáo viên Trường TH & THCS Hoàng Văn Thụ) trực tiếp giảng dạy và kèm cặp.
           </p>
         </div>

@@ -3,7 +3,7 @@
 
 @theme {
   --font-serif: "Fraunces", "Times New Roman", Georgia, serif;
-  --font-sans: "Fraunces", "Times New Roman", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   --font-display: "Fraunces", "Times New Roman", Georgia, serif;
 
   --color-navy: #0e3b7a;
@@ -51,12 +51,13 @@
   body {
     background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
   }
 
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
@@ -379,6 +380,24 @@
     transform: skewX(-25deg);
     animation: light-beam 3.2s ease-in-out infinite;
     pointer-events: none;
+  }
+}
+
+/* Tiết chế các animation vô hạn trên màn hình mobile để mượt và tiết kiệm pin */
+@media (max-width: 767px) {
+  .animate-phone-ring,
+  .animate-fab-shake,
+  .animate-pulse-ring,
+  .animate-pulse-zalo,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-soft-glow,
+  .shimmer-badge,
+  .shimmer-badge-mini,
+  .shimmer-btn-navy::after,
+  .shimmer-btn-gold::after,
+  a[href^="tel:"] .lucide-phone {
+    animation: none !important;
   }
 }
 
