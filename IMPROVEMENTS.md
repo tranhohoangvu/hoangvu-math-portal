@@ -30,9 +30,9 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 
 ## 📚 2. NÂNG CẤP TRẢI NGHIỆM HỌC TẬP (WIDGET TOÁN)
 
-- [ ] **Chuyển đổi "Câu hỏi hôm nay" thành Mini-Quiz tương tác**
-  - [ ] Thêm thanh Tab chọn lớp: **Lớp 6 | Lớp 7 | Lớp 8 | Lớp 9 | Vào 10**.
-  - [ ] Thêm ô nhập câu trả lời + nút **"Kiểm tra đáp án"** (báo đúng/sai trước khi bấm xem lời giải).
+- [x] **Chuyển đổi "Câu hỏi hôm nay" thành Mini-Quiz tương tác**
+  - [x] Thêm thanh Tab chọn lớp: **Lớp 6 | Lớp 7 | Lớp 8 | Lớp 9 | Vào 10**.
+  - [x] Thêm ô nhập câu trả lời + nút **"Kiểm tra đáp án"** (báo đúng/sai trước khi bấm xem lời giải).
   - [ ] Mở rộng ngân hàng câu hỏi (mỗi lớp 5–10 câu hỏi điển hình, có phân số, đại số, hình học cơ bản).
   - [ ] Thêm các câu đố vui toán học / mẹo tính nhanh rèn tư duy logic.
 
@@ -43,14 +43,14 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 
 ## 🎨 3. GIAO DIỆN & TRẢI NGHIỆM NGƯỜI DÙNG (UI/UX)
 
-- [ ] **Bổ sung mục "Cảm nhận & Tiến bộ của Học sinh" (Testimonials)**
+- [x] **Bổ sung mục "Cảm nhận & Tiến bộ của Học sinh" (Testimonials)**
   - *Mô tả*: Thêm 3–4 trích dẫn ngắn từ phụ huynh/học sinh thực tế.
   - *Ví dụ*:
     > *"Con từ sợ môn Toán lớp 6, sau 2 tháng học cô Hoa đã tự tin làm bài kiểm tra 8.5 điểm."*  
     > *"Lớp nhỏ cô ngồi cạnh chữa từng lỗi trình bày, thi vào 10 đạt nguyện vọng 1."*
   - *Lợi ích*: Tăng 100% độ uy tín và sự tin tưởng cho các phụ huynh mới.
 
-- [ ] **Badge trạng thái lớp học (Tạo điểm nhấn sĩ số)**
+- [x] **Badge trạng thái lớp học (Tạo điểm nhấn sĩ số)**
   - Gắn nhãn nổi bật trên mỗi thẻ chương trình học:
     - `Lớp nhỏ 5–8 học sinh`
     - `Kèm sát từng bài`
@@ -59,7 +59,7 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 
 - [ ] **Hiệu ứng chuyển động vi mô (Micro-animations)**
   - [ ] Hiệu ứng xuất hiện mềm mại (Fade Up / Slide In) khi cuộn chuột qua từng khối nội dung.
-  - [ ] Hiệu ứng viền phát sáng màu vàng kim (`border-gold glow`) khi hover vào các thẻ chương trình học.
+  - [x] Hiệu ứng viền phát sáng màu vàng kim (`border-gold glow`) khi hover vào các thẻ chương trình học.
 
 - [ ] **Thay thế ảnh thực tế**
   - Khi có ảnh chụp thực tế lớp học, góc bàn học và cô Hoa tại Ea Kiết, thay thế dần các ảnh mẫu trong thư mục `public/images/` để tạo cảm giác gần gũi và chân thực nhất.
@@ -74,8 +74,8 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 - [x] 3. Nhúng khung Google Maps tại mục Địa chỉ.
 
 ### 🔹 Giai đoạn 2: Tăng tính tương tác học tập & Uy tín
-- [ ] 4. Nâng cấp widget Toán (chọn lớp 6–9, nhập đáp án kiểm tra).
-- [ ] 5. Thêm mục Cảm nhận phụ huynh (Testimonials) & Badge lớp nhỏ.
+- [x] 4. Nâng cấp widget Toán (chọn lớp 6–9, nhập đáp án kiểm tra).
+- [x] 5. Thêm mục Cảm nhận phụ huynh (Testimonials) & Badge lớp nhỏ.
 
 ### 🔹 Giai đoạn 3: Hoàn thiện Thẩm mỹ & Hiệu ứng
 - [ ] 6. Tinh chỉnh hiệu ứng hover / scroll animation.
