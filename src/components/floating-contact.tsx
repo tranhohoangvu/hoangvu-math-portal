@@ -337,7 +337,7 @@ export function FloatingContact() {
             {/* QR Code Container */}
             <div className="mx-auto my-3 flex max-w-[220px] flex-col items-center rounded-xl bg-white p-3 shadow-inner border border-line">
               <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(SITE.zalo)}&margin=10`}
+                src="/images/zalo-qr.svg"
                 alt={`Mã QR kết bạn Zalo Cô Hoa ${SITE.phoneDisplay}`}
                 className="size-44 rounded-lg object-contain"
                 loading="lazy"

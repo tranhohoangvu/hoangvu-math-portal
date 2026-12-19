@@ -377,7 +377,7 @@ export function EnrollForm({ selectedProgram }: { selectedProgram?: string }) {
 
               <div className="rounded-lg bg-white p-2.5 shadow-md border border-line">
                 <img
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(SITE.zalo)}&margin=10`}
+                  src="/images/zalo-qr.svg"
                   alt={`Mã QR Zalo Cô Hoa ${SITE.phoneDisplay}`}
                   className="size-32 sm:size-36 rounded object-contain"
                   loading="lazy"
