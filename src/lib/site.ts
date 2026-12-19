@@ -64,6 +64,7 @@ export const PROGRAMS = [
     grade: "6",
     title: "Lớp 6",
     kicker: "Nền tảng",
+    badge: "Lớp nhỏ 5–8 học sinh",
     body: "Số học, phân số, tỉ lệ và hình học cơ bản. Xây chắc tư duy để các năm sau không bị hổng.",
   },
   {
@@ -71,6 +72,7 @@ export const PROGRAMS = [
     grade: "7",
     title: "Lớp 7",
     kicker: "Tư duy",
+    badge: "Kèm sát từng bài",
     body: "Số hữu tỉ, đại số, đường thẳng song song và tam giác. Rèn lập luận, không học vẹt.",
   },
   {
@@ -78,6 +80,7 @@ export const PROGRAMS = [
     grade: "8",
     title: "Lớp 8",
     kicker: "Bứt phá",
+    badge: "Đang nhận học sinh",
     body: "Đa thức, phương trình, tứ giác, định lý Thalès. Chữa từng bước, trình bày sạch.",
   },
   {
@@ -85,6 +88,7 @@ export const PROGRAMS = [
     grade: "9",
     title: "Lớp 9",
     kicker: "Về đích",
+    badge: "Kèm sát từng bài",
     body: "Hàm số, hệ thức lượng, đường tròn. Bám chương trình, nhắm thẳng kỳ thi vào 10.",
   },
   {
@@ -92,6 +96,7 @@ export const PROGRAMS = [
     grade: "HSG",
     title: "Học sinh giỏi",
     kicker: "Nâng cao",
+    badge: "Lớp nhỏ 5–8 học sinh",
     body: "Dạng chuyên, mẹo giải nhanh, luyện đề HSG cấp trường và cấp huyện theo sức từng em.",
   },
   {
@@ -99,6 +104,7 @@ export const PROGRAMS = [
     grade: "10",
     title: "Luyện thi vào 10",
     kicker: "Đề thật",
+    badge: "Luyện đề chuyên sâu",
     body: "Ôn theo chuyên đề, giải đề minh họa và đề các năm. Kỹ năng trình bày để không mất điểm oan.",
   },
 ] as const;
@@ -142,6 +148,15 @@ export const PROBLEMS = [
     latex: "2/3 + 5/6",
     hint: "Quy đồng mẫu số 6.",
     answer: "3/2  (hay 1,5)",
+    acceptedAnswers: ["3/2", "1.5", "1,5", "9/6"],
+  },
+  {
+    grade: "Lớp 6",
+    prompt: "Tìm số tự nhiên x biết",
+    latex: "3x + 4 = 19",
+    hint: "Lấy 19 trừ 4 rồi chia cho 3.",
+    answer: "x = 5",
+    acceptedAnswers: ["5", "x=5"],
   },
   {
     grade: "Lớp 7",
@@ -149,6 +164,15 @@ export const PROBLEMS = [
     latex: "2x − 5 = 11",
     hint: "Chuyển vế, đổi dấu, rồi chia hai vế cho 2.",
     answer: "x = 8",
+    acceptedAnswers: ["8", "x=8"],
+  },
+  {
+    grade: "Lớp 7",
+    prompt: "Tính giá trị biểu thức",
+    latex: "(-3)² + 2³",
+    hint: "(-3)² = 9 và 2³ = 8.",
+    answer: "17",
+    acceptedAnswers: ["17"],
   },
   {
     grade: "Lớp 8",
@@ -156,6 +180,15 @@ export const PROBLEMS = [
     latex: "(x + 1)(x − 1)",
     hint: "Hằng đẳng thức (a + b)(a − b) = a² − b².",
     answer: "x² − 1",
+    acceptedAnswers: ["x^2-1", "x²-1", "x2-1"],
+  },
+  {
+    grade: "Lớp 8",
+    prompt: "Phân tích đa thức thành nhân tử",
+    latex: "x² − 9",
+    hint: "Áp dụng hiệu hai bình phương a² − b².",
+    answer: "(x − 3)(x + 3)",
+    acceptedAnswers: ["(x-3)(x+3)", "(x+3)(x-3)"],
   },
   {
     grade: "Lớp 9",
@@ -163,6 +196,52 @@ export const PROBLEMS = [
     latex: "f(5)",
     hint: "Thay x = 5 vào công thức hàm số.",
     answer: "f(5) = 7",
+    acceptedAnswers: ["7", "f(5)=7"],
+  },
+  {
+    grade: "Lớp 9",
+    prompt: "Tính giá trị của căn thức",
+    latex: "√49 + √16",
+    hint: "Tính từng căn bậc hai rồi cộng lại.",
+    answer: "11",
+    acceptedAnswers: ["11"],
+  },
+  {
+    grade: "Vào 10",
+    prompt: "Tìm tổng hai nghiệm của phương trình",
+    latex: "x² − 7x + 10 = 0",
+    hint: "Áp dụng định lý Vi-ét: x₁ + x₂ = −b/a.",
+    answer: "7",
+    acceptedAnswers: ["7", "x1+x2=7"],
+  },
+  {
+    grade: "Vào 10",
+    prompt: "Tìm m để đường thẳng y = (m − 1)x + 3 song song với y = 2x − 5",
+    latex: "m − 1 = 2",
+    hint: "Hai đường thẳng song song khi hệ số góc bằng nhau (a = a') và tung độ gốc khác nhau.",
+    answer: "m = 3",
+    acceptedAnswers: ["3", "m=3"],
+  },
+] as const;
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      "Con từ sợ môn Toán lớp 6, hay tính nhầm phân số, sau 2 tháng học cô Hoa đã tự tin làm bài kiểm tra đạt 8.5 điểm.",
+    author: "Chị Hương",
+    context: "Phụ huynh học sinh lớp 6 · Ea Kiết",
+  },
+  {
+    quote:
+      "Lớp nhỏ nên cô ngồi cạnh chữa từng lỗi trình bày. Nhờ cô rèn kỹ từng bước mà con thi vào lớp 10 đạt nguyện vọng 1.",
+    author: "Anh Minh",
+    context: "Phụ huynh học sinh lớp 9 · Trường Hoàng Văn Thụ",
+  },
+  {
+    quote:
+      "Cô giảng rất kiên nhẫn, phần nào hổng cô cho làm lại từ gốc chứ không chạy theo bài khó. Giờ con đã chủ động tự làm bài tập về nhà.",
+    author: "Cô Lan",
+    context: "Phụ huynh học sinh lớp 8 · Thôn Tân An",
   },
 ] as const;
 

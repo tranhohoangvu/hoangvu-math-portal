@@ -1,29 +1,112 @@
-import { useMemo, useState } from "react";
-import { Eye, EyeOff, RefreshCw } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { CheckCircle2, Eye, EyeOff, RefreshCw, XCircle } from "lucide-react";
 import { PROBLEMS } from "@/lib/site";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+
+const GRADE_FILTERS = [
+  "Tất cả",
+  "Lớp 6",
+  "Lớp 7",
+  "Lớp 8",
+  "Lớp 9",
+  "Vào 10",
+] as const;
+
+function normalizeAnswer(value: string) {
+  return value.trim().toLowerCase().replace(/\s+/g, "").replace(/−/g, "-");
+}
+
+function getDailyProblemIndex(length: number) {
+  const d = new Date();
+  const seed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+  return seed % length;
+}
 
 export function TodayProblem() {
-  const seed = useMemo(() => {
-    const d = new Date();
-    return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
-  }, []);
-  const [index, setIndex] = useState(seed % PROBLEMS.length);
+  const [gradeFilter, setGradeFilter] =
+    useState<(typeof GRADE_FILTERS)[number]>("Tất cả");
+  const [index, setIndex] = useState(0);
   const [show, setShow] = useState(false);
-  const problem = PROBLEMS[index]!;
+  const [userAnswer, setUserAnswer] = useState("");
+  const [checkResult, setCheckResult] = useState<"correct" | "wrong" | null>(
+    null,
+  );
+
+  const filteredProblems = useMemo(
+    () =>
+      gradeFilter === "Tất cả"
+        ? PROBLEMS
+        : PROBLEMS.filter((p) => p.grade === gradeFilter),
+    [gradeFilter],
+  );
+
+  useEffect(() => {
+    setIndex(getDailyProblemIndex(PROBLEMS.length));
+  }, []);
+
+  const problem = filteredProblems[index % filteredProblems.length]!;
+
+  function handleSelectGrade(grade: (typeof GRADE_FILTERS)[number]) {
+    setGradeFilter(grade);
+    setIndex(0);
+    setShow(false);
+    setUserAnswer("");
+    setCheckResult(null);
+  }
+
+  function handleCheck(e: FormEvent) {
+    e.preventDefault();
+    const normalized = normalizeAnswer(userAnswer);
+    if (!normalized) return;
+    const isCorrect = problem.acceptedAnswers.some(
+      (ans) => normalizeAnswer(ans) === normalized,
+    );
+    setCheckResult(isCorrect ? "correct" : "wrong");
+  }
+
+  function handleNext() {
+    setShow(false);
+    setUserAnswer("");
+    setCheckResult(null);
+    setIndex((i) => (i + 1) % filteredProblems.length);
+  }
 
   return (
     <section id="cau-hoi" className="bg-navy-deep text-cream scroll-mt-20">
       <div className="mx-auto grid max-w-6xl items-stretch gap-0 lg:grid-cols-2">
         <div className="relative min-h-64 overflow-hidden">
           <img
-            src="/images/chalkboard.jpg"
+            src="/images/chalkboard.webp"
             alt="Bảng xanh với hình học compass"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 size-full object-cover"
           />
           <div className="absolute inset-0 bg-navy-deep/35" />
         </div>
         <div className="px-4 py-12 sm:px-10 sm:py-16">
+          <div className="flex flex-wrap gap-1.5 mb-4" role="tablist" aria-label="Chọn khối lớp luyện tập">
+            {GRADE_FILTERS.map((grade) => (
+              <button
+                key={grade}
+                type="button"
+                role="tab"
+                aria-selected={gradeFilter === grade}
+                onClick={() => handleSelectGrade(grade)}
+                className={cn(
+                  "rounded-full px-3 py-1 text-xs font-semibold transition-colors border",
+                  gradeFilter === grade
+                    ? "bg-gold text-navy-deep border-gold"
+                    : "bg-navy/70 text-chalk border-line hover:border-gold/50 hover:text-cream",
+                )}
+              >
+                {grade}
+              </button>
+            ))}
+          </div>
+
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-soft">
             Góc luyện Toán cùng Cô Hoa · {problem.grade}
           </p>
@@ -34,8 +117,55 @@ export function TodayProblem() {
             {problem.latex}
           </p>
           <p className="mt-4 text-sm text-chalk">Gợi ý: {problem.hint}</p>
+
+          <form onSubmit={handleCheck} className="mt-5 flex gap-2">
+            <Input
+              value={userAnswer}
+              onChange={(e) => {
+                setUserAnswer(e.target.value);
+                if (checkResult) setCheckResult(null);
+              }}
+              placeholder="Nhập đáp án của con (vd: 8, 3/2...)"
+              aria-label="Nhập đáp án"
+              className="bg-navy/80 text-cream placeholder:text-chalk/60 border-line focus-visible:ring-gold"
+            />
+            <Button
+              type="submit"
+              variant="cream"
+              size="md"
+              className="shrink-0 font-semibold"
+              disabled={!userAnswer.trim()}
+            >
+              Kiểm tra
+            </Button>
+          </form>
+
+          {checkResult && (
+            <div
+              className={cn(
+                "mt-3 flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium animate-in fade-in duration-200",
+                checkResult === "correct"
+                  ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
+                  : "bg-red-500/20 text-red-200 border border-red-400/40",
+              )}
+              aria-live="polite"
+            >
+              {checkResult === "correct" ? (
+                <>
+                  <CheckCircle2 className="size-4 shrink-0 text-emerald-400" />
+                  <span>Chính xác! Con làm rất tốt!</span>
+                </>
+              ) : (
+                <>
+                  <XCircle className="size-4 shrink-0 text-red-400" />
+                  <span>Chưa đúng rồi, con xem lại gợi ý hoặc bấm Xem đáp án nhé.</span>
+                </>
+              )}
+            </div>
+          )}
+
           <div
-            className="mt-6 min-h-14 rounded-xl bg-navy/90 p-4 text-base border border-line transition-all duration-300"
+            className="mt-4 min-h-14 rounded-xl bg-navy/90 p-4 text-base border border-line transition-all duration-300"
             aria-live="polite"
           >
             {show ? (
@@ -50,7 +180,7 @@ export function TodayProblem() {
               </div>
             ) : (
               <span className="text-chalk/80 italic text-sm">
-                Ẩn đáp án — thử nháp ra giấy trước nhé! ✏️
+                Ẩn đáp án — thử nháp ra giấy rồi kiểm tra nhé!
               </span>
             )}
           </div>
@@ -74,10 +204,7 @@ export function TodayProblem() {
               size="sm"
               type="button"
               className="group text-cream hover:text-gold-soft hover:bg-navy/60 transition-all"
-              onClick={() => {
-                setShow(false);
-                setIndex((i) => (i + 1) % PROBLEMS.length);
-              }}
+              onClick={handleNext}
             >
               <RefreshCw className="size-4 group-hover:rotate-180 transition-transform duration-500" />
               Câu khác
