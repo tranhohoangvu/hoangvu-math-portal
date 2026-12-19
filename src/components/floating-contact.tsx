@@ -48,15 +48,38 @@ export function FloatingContact() {
     };
   }, [isDesktopOpen]);
 
-  const handleCopyPhone = (e: React.MouseEvent) => {
+  // Đóng menu desktop hoặc modal QR khi nhấn Escape
+  useEffect(() => {
+    if (!isDesktopOpen && !showQrModal) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowQrModal(false);
+        setIsDesktopOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isDesktopOpen, showQrModal]);
+
+  const handleCopyPhone = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard.writeText(SITE.phone);
-    setCopied(true);
-    toast.success(`Đã sao chép SĐT Cô Hoa: ${SITE.phoneDisplay}`, {
-      description: "Quý phụ huynh có thể dán vào danh bạ hoặc Zalo để liên hệ.",
-    });
-    setTimeout(() => setCopied(false), 2500);
+    try {
+      await navigator.clipboard.writeText(SITE.phone);
+      setCopied(true);
+      toast.success(`Đã sao chép SĐT Cô Hoa: ${SITE.phoneDisplay}`, {
+        description: "Quý phụ huynh có thể dán vào danh bạ hoặc Zalo để liên hệ.",
+      });
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      toast.error("Không thể tự động sao chép.", {
+        description: `Quý phụ huynh vui lòng gọi hoặc lưu số: ${SITE.phoneDisplay}`,
+      });
+    }
   };
 
   const scrollToTop = () => {
@@ -90,8 +113,10 @@ export function FloatingContact() {
               <div className="flex items-center gap-2.5">
                 <div className="relative size-10 shrink-0 overflow-hidden rounded-full ring-2 ring-gold">
                   <img
-                    src="/images/co-hoa.jpg"
+                    src="/images/co-hoa-avatar.webp"
                     alt="Cô Hồ Thị Hoa"
+                    loading="lazy"
+                    decoding="async"
                     className="size-full object-cover"
                   />
                   <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
@@ -197,8 +222,10 @@ export function FloatingContact() {
           {/* Avatar Cô Hoa */}
           <div className="size-full overflow-hidden rounded-full">
             <img
-              src="/images/co-hoa.jpg"
+              src="/images/co-hoa-avatar.webp"
               alt="Cô Hoa"
+              loading="lazy"
+              decoding="async"
               className="size-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
           </div>
@@ -232,8 +259,10 @@ export function FloatingContact() {
             title="Xem mã QR Zalo Cô Hoa"
           >
             <img
-              src="/images/co-hoa.jpg"
+              src="/images/co-hoa-avatar.webp"
               alt="Cô Hoa"
+              loading="lazy"
+              decoding="async"
               className="size-full object-cover"
             />
             <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-1 ring-navy-deep" />
@@ -290,8 +319,10 @@ export function FloatingContact() {
             <div className="mx-auto -mt-2 mb-3 flex flex-col items-center">
               <div className="relative size-16 overflow-hidden rounded-full ring-4 ring-gold shadow-md">
                 <img
-                  src="/images/co-hoa.jpg"
+                  src="/images/co-hoa-avatar.webp"
                   alt="Cô Hồ Thị Hoa"
+                  loading="lazy"
+                  decoding="async"
                   className="size-full object-cover"
                 />
               </div>

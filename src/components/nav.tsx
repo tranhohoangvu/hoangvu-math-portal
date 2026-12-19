@@ -74,9 +74,10 @@ export function Nav() {
         </div>
       </div>
       <div
+        aria-hidden={!open}
         className={cn(
-          "md:hidden overflow-hidden border-t border-line bg-paper transition-[max-height,opacity] duration-200 ease-out",
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
+          "md:hidden overflow-hidden border-t border-line bg-paper transition-[max-height,opacity,visibility] duration-200 ease-out",
+          open ? "visible max-h-96 opacity-100" : "invisible pointer-events-none max-h-0 opacity-0",
         )}
       >
         <nav className="flex flex-col px-4 py-4 space-y-1" aria-label="Di động">
