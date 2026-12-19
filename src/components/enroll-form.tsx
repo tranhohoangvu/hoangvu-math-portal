@@ -47,7 +47,13 @@ const empty: Draft = {
   note: "",
 };
 
-export function EnrollForm({ selectedProgram }: { selectedProgram?: string }) {
+export function EnrollForm({
+  selectedProgram,
+  prefillNote,
+}: {
+  selectedProgram?: string;
+  prefillNote?: string;
+}) {
   const [draft, setDraft] = useState<Draft>(empty);
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -57,6 +63,12 @@ export function EnrollForm({ selectedProgram }: { selectedProgram?: string }) {
       setDraft((prev) => ({ ...prev, program: selectedProgram }));
     }
   }, [selectedProgram]);
+
+  useEffect(() => {
+    if (prefillNote) {
+      setDraft((prev) => ({ ...prev, note: prefillNote }));
+    }
+  }, [prefillNote]);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -119,7 +131,7 @@ export function EnrollForm({ selectedProgram }: { selectedProgram?: string }) {
       <h2 className="font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
         Để cô giáo xếp lịch học phù hợp
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted text-justify">
+      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
         Biểu mẫu giúp phụ huynh tạo nhanh nội dung đăng ký gửi trực tiếp tới cô
         Hồ Thị Hoa. Cô sẽ liên hệ để trao đổi chi tiết về học lực của con và sắp
         xếp buổi học thử tối ưu nhất.

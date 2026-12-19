@@ -25,9 +25,15 @@ export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   const [selectedProgram, setSelectedProgram] = useState("");
+  const [prefillNote, setPrefillNote] = useState("");
 
   function handleSelectProgram(programTitle: string) {
     setSelectedProgram(programTitle);
+    document.getElementById("dang-ky")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function handleTestToEnroll(note?: string) {
+    if (note) setPrefillNote(note);
     document.getElementById("dang-ky")?.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -46,13 +52,16 @@ function Home() {
         <Programs onSelectProgram={handleSelectProgram} />
       </Reveal>
       <Reveal>
-        <TodayProblem />
+        <TodayProblem onGoEnroll={handleTestToEnroll} />
       </Reveal>
       <Reveal>
         <Testimonials />
       </Reveal>
       <Reveal>
-        <EnrollSection selectedProgram={selectedProgram} />
+        <EnrollSection
+          selectedProgram={selectedProgram}
+          prefillNote={prefillNote}
+        />
       </Reveal>
       <Reveal>
         <Place />
@@ -112,7 +121,7 @@ function Hero() {
           <h1 className="mt-2 font-display text-[clamp(2.6rem,8vw,5.2rem)] font-semibold leading-[0.95] tracking-tight text-cream">
             {SITE.name}
           </h1>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-chalk sm:text-xl text-justify">
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-chalk sm:text-xl">
             {SITE.tagline} Lớp bồi dưỡng do{" "}
             <strong className="font-semibold text-gold-soft">
               cô Hồ Thị Hoa
@@ -273,7 +282,7 @@ function Why() {
             <h2 className="mt-4 font-display text-2xl font-semibold text-navy group-hover:text-navy-mid transition-colors">
               {item.title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted text-justify">
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               {item.body}
             </p>
           </article>
@@ -303,7 +312,7 @@ function Teacher() {
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl text-cream">
             Cô Hồ Thị Hoa — Giáo viên môn Toán
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-chalk sm:text-lg text-justify">
+          <p className="mt-3 text-base leading-relaxed text-chalk sm:text-lg">
             Cô Hồ Thị Hoa hiện đang công tác và giảng dạy chính quy tại{" "}
             <strong className="text-gold-soft">
               Trường TH & THCS Hoàng Văn Thụ
@@ -371,7 +380,7 @@ function Teacher() {
             {/* Quote Card */}
             <div className="relative rounded-2xl bg-gradient-to-br from-navy/85 to-navy-deep/95 p-6 sm:p-7 border border-gold/30 shadow-lg">
               <Quote className="size-8 text-gold/30 absolute top-5 right-6" />
-              <p className="font-display text-lg sm:text-xl italic leading-relaxed text-cream text-justify">
+              <p className="font-display text-lg sm:text-xl italic leading-relaxed text-cream">
                 "{TEACHER_INFO.quote}"
               </p>
               <div className="mt-4 flex items-center gap-3 pt-3 border-t border-line">
@@ -405,7 +414,7 @@ function Teacher() {
                     <h4 className="font-display text-base font-semibold text-cream group-hover:text-gold-soft transition-colors">
                       {item.title}
                     </h4>
-                    <p className="mt-1.5 text-xs leading-relaxed text-chalk/90 text-justify">
+                    <p className="mt-1.5 text-xs leading-relaxed text-chalk/90">
                       {item.desc}
                     </p>
                   </div>
@@ -467,7 +476,7 @@ function Programs({
         <h2 className="mt-2 max-w-xl font-display text-4xl font-semibold tracking-tight text-navy sm:text-5xl">
           Sáu lộ trình bồi dưỡng bám sát năng lực
         </h2>
-        <p className="mt-3 max-w-xl text-ink-muted text-justify">
+        <p className="mt-3 max-w-xl text-ink-muted">
           Giáo án do cô Hồ Thị Hoa trực tiếp biên soạn theo từng cấp độ và sức học của
           từng em. Bám sát chương trình GDPT mới và kỳ thi tuyển sinh vào lớp 10.
         </p>
@@ -495,7 +504,7 @@ function Programs({
                 <h3 className="mt-2 font-display text-2xl font-semibold text-navy group-hover:text-navy-mid transition-colors">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted text-justify">
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                   {p.body}
                 </p>
               </div>
@@ -553,7 +562,13 @@ function Testimonials() {
   );
 }
 
-function EnrollSection({ selectedProgram }: { selectedProgram?: string }) {
+function EnrollSection({
+  selectedProgram,
+  prefillNote,
+}: {
+  selectedProgram?: string;
+  prefillNote?: string;
+}) {
   return (
     <section id="dang-ky" className="bg-paper scroll-mt-20">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:py-20">
@@ -573,7 +588,7 @@ function EnrollSection({ selectedProgram }: { selectedProgram?: string }) {
                     +
                   </span>
                 </summary>
-                <p className="mt-2 pb-2 text-sm leading-relaxed text-ink-muted text-justify">
+                <p className="mt-2 pb-2 text-sm leading-relaxed text-ink-muted">
                   {f.a}
                 </p>
               </details>
@@ -591,7 +606,7 @@ function EnrollSection({ selectedProgram }: { selectedProgram?: string }) {
                 {SCHEDULE_NOTE.status}
               </span>
             </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-ink-muted text-justify">
+            <p className="text-xs sm:text-sm leading-relaxed text-ink-muted">
               {SCHEDULE_NOTE.description}
             </p>
             <div className="pt-1.5 border-t border-line/60 flex items-center gap-1.5 text-[11px] text-navy font-medium">
@@ -601,7 +616,10 @@ function EnrollSection({ selectedProgram }: { selectedProgram?: string }) {
           </div>
         </div>
         <div className="lg:col-span-3">
-          <EnrollForm selectedProgram={selectedProgram} />
+          <EnrollForm
+            selectedProgram={selectedProgram}
+            prefillNote={prefillNote}
+          />
         </div>
       </div>
     </section>
@@ -652,7 +670,7 @@ function Place() {
               </div>
             </div>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-chalk text-justify">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-chalk">
               Địa điểm tổ chức các lớp bồi dưỡng Toán ngoài giờ của cô Hồ Thị Hoa — phòng
               học thoáng mát, yên tĩnh, trang bị đầy đủ bảng xanh và bàn ghế
               chuẩn. Dù phụ huynh quen gọi Thôn Tân An hay Thôn 8 cũ đều dễ dàng

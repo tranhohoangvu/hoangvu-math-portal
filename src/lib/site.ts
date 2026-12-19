@@ -351,6 +351,79 @@ export const PROBLEMS = [
     answer: "105°",
     acceptedAnswers: ["105", "105°", "105do"],
   },
+
+  // Đố vui & Mẹo tính nhanh (5 câu)
+  {
+    grade: "Đố vui",
+    prompt: "Tính nhẩm cực nhanh",
+    latex: "35 × 35 = ?",
+    hint: "Mẹo bình phương số tận cùng là 5: lấy 3 × (3 + 1) = 12, rồi ghép thêm 25 vào sau.",
+    answer: "1225",
+    acceptedAnswers: ["1225", "1.225", "1,225"],
+  },
+  {
+    grade: "Đố vui",
+    prompt: "Đố vui tư duy: Cả gà và chó có tất cả 10 con và 28 chân. Hỏi có mấy con chó?",
+    latex: "Gà + Chó = 10 · Tổng chân = 28",
+    hint: "Giả sử cả 10 con đều là gà thì có 20 chân. Số chân dư ra (8 chân) chia cho 2 chính là số chó.",
+    answer: "4 con chó",
+    acceptedAnswers: ["4", "4con", "4concho"],
+  },
+  {
+    grade: "Đố vui",
+    prompt: "Mẹo nhân nhẩm với 11",
+    latex: "43 × 11 = ?",
+    hint: "Tách 4 và 3 ra hai bên, lấy 4 + 3 = 7 đặt vào giữa.",
+    answer: "473",
+    acceptedAnswers: ["473"],
+  },
+  {
+    grade: "Đố vui",
+    prompt: "Đố vui: Một quyển sách giá 10.000đ và cái bút. Sách đắt hơn bút 8.000đ. Hỏi cái bút giá bao nhiêu?",
+    latex: "Sách + Bút = 10.000đ · Sách − Bút = 8.000đ",
+    hint: "Cẩn thận bẫy 2.000đ! Tìm hai số biết tổng là 10.000 và hiệu là 8.000.",
+    answer: "1.000đ",
+    acceptedAnswers: ["1000", "1.000", "1,000", "1000d", "1.000d"],
+  },
+  {
+    grade: "Đố vui",
+    prompt: "Tìm số tiếp theo trong dãy số",
+    latex: "2, 6, 12, 20, 30, ?",
+    hint: "Quan sát hiệu hai số liên tiếp: +4, +6, +8, +10...",
+    answer: "42",
+    acceptedAnswers: ["42"],
+  },
+] as const;
+
+export const MINI_TEST_QUESTIONS = [
+  {
+    id: "so-hoc",
+    topic: "Số học & Phân số",
+    question: "Kết quả của phép tính 3/4 − 1/2 là:",
+    options: ["1/4", "2/2", "1/2", "1/6"],
+    correctIndex: 0,
+  },
+  {
+    id: "dai-so",
+    topic: "Đại số & Phương trình",
+    question: "Giá trị của x thỏa mãn 3x − 7 = 8 là:",
+    options: ["x = 1/3", "x = 5", "x = 15", "x = 3"],
+    correctIndex: 1,
+  },
+  {
+    id: "hinh-hoc",
+    topic: "Hình học THCS",
+    question: "Tam giác có hai góc bằng 45° và 55°. Góc còn lại bằng:",
+    options: ["90°", "100°", "80°", "70°"],
+    correctIndex: 2,
+  },
+  {
+    id: "tu-duy",
+    topic: "Tư duy & Hằng đẳng thức",
+    question: "Biểu thức (x − 2)² bằng:",
+    options: ["x² − 4", "x² − 2x + 4", "x² + 4x + 4", "x² − 4x + 4"],
+    correctIndex: 3,
+  },
 ] as const;
 
 export const TESTIMONIALS = [
