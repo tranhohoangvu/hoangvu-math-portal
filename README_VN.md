@@ -50,12 +50,12 @@ hoangvu-math-portal/
 │   ├── favicon.svg                     # Vector favicon biểu tượng thương hiệu
 │   ├── og.jpg                          # Ảnh xem trước OpenGraph khi chia sẻ lên mạng xã hội
 │   └── images/                         # Thư mục hình ảnh tư liệu & bố cục trang
-│       ├── chalkboard.jpg              # Ảnh bảng xanh viết công thức Toán học
-│       ├── classroom.jpg               # Không gian lớp học bàn ghế gỗ đón nắng chiều
-│       ├── co-hoa.jpg                  # Chân dung Giáo viên phụ trách bộ môn Toán
-│       ├── desk.jpg                    # Góc bàn học tập, sách vở & bút thước
-│       ├── emblem.jpg                  # Biểu trưng học thuật compa & thước kẻ vàng kim
-│       └── house.jpg                   # Khuôn viên cơ sở học tập của trung tâm
+│       ├── chalkboard.webp             # Ảnh bảng xanh viết công thức Toán học
+│       ├── classroom.webp              # Không gian lớp học bàn ghế gỗ đón nắng chiều
+│       ├── co-hoa.webp                 # Chân dung Giáo viên phụ trách bộ môn Toán
+│       ├── co-hoa-avatar.webp          # Thumbnail avatar Giáo viên phụ trách bộ môn Toán
+│       ├── house.webp                  # Khuôn viên cơ sở học tập của trung tâm
+│       └── zalo-qr.svg                 # Mã QR Zalo tĩnh (SVG)
 ├── src/                                # Toàn bộ mã nguồn ứng dụng (Source Code)
 │   ├── components/                     # Các UI Component tái sử dụng của ứng dụng
 │   │   ├── ui/                         # Hệ thống UI Primitives nguyên tử (Design System)
@@ -68,6 +68,7 @@ hoangvu-math-portal/
 │   │   ├── footer.tsx                  # Chân trang ngữ nghĩa kèm link điều hướng & chỉ đường
 │   │   ├── logo.tsx                    # Logo thương hiệu typography phong cách Academic Serif
 │   │   ├── nav.tsx                     # Thanh điều hướng Navbar với nút Đăng ký nổi bật & Menu mobile
+│   │   ├── reveal.tsx                  # Component hiệu ứng xuất hiện khi cuộn trang (IntersectionObserver)
 │   │   └── today-problem.tsx           # Widget tương tác giải toán hàng ngày theo khối lớp
 │   ├── lib/                            # Cấu hình dữ liệu tĩnh, schema và tiện ích dùng chung
 │   │   ├── error-component.tsx         # Component hiển thị lỗi định tuyến (Router Error Boundary)

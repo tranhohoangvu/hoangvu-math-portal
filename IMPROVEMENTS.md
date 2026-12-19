@@ -33,7 +33,7 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 - [x] **Chuyển đổi "Câu hỏi hôm nay" thành Mini-Quiz tương tác**
   - [x] Thêm thanh Tab chọn lớp: **Lớp 6 | Lớp 7 | Lớp 8 | Lớp 9 | Vào 10**.
   - [x] Thêm ô nhập câu trả lời + nút **"Kiểm tra đáp án"** (báo đúng/sai trước khi bấm xem lời giải).
-  - [ ] Mở rộng ngân hàng câu hỏi (mỗi lớp 5–10 câu hỏi điển hình, có phân số, đại số, hình học cơ bản).
+  - [x] Mở rộng ngân hàng câu hỏi (mỗi lớp 5–10 câu hỏi điển hình, có phân số, đại số, hình học cơ bản).
   - [ ] Thêm các câu đố vui toán học / mẹo tính nhanh rèn tư duy logic.
 
 - [ ] **(Tùy chọn) Mini Test đánh giá trình độ nhanh**
@@ -57,8 +57,8 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
     - `Đang nhận học sinh`
     - `Luyện đề chuyên sâu`
 
-- [ ] **Hiệu ứng chuyển động vi mô (Micro-animations)**
-  - [ ] Hiệu ứng xuất hiện mềm mại (Fade Up / Slide In) khi cuộn chuột qua từng khối nội dung.
+- [x] **Hiệu ứng chuyển động vi mô (Micro-animations)**
+  - [x] Hiệu ứng xuất hiện mềm mại (Fade Up / Slide In) khi cuộn chuột qua từng khối nội dung.
   - [x] Hiệu ứng viền phát sáng màu vàng kim (`border-gold glow`) khi hover vào các thẻ chương trình học.
 
 - [ ] **Thay thế ảnh thực tế**
@@ -78,7 +78,7 @@ Tài liệu này tổng hợp toàn bộ các ý tưởng, đề xuất cải ti
 - [x] 5. Thêm mục Cảm nhận phụ huynh (Testimonials) & Badge lớp nhỏ.
 
 ### 🔹 Giai đoạn 3: Hoàn thiện Thẩm mỹ & Hiệu ứng
-- [ ] 6. Tinh chỉnh hiệu ứng hover / scroll animation.
+- [x] 6. Tinh chỉnh hiệu ứng hover / scroll animation.
 - [ ] 7. Cập nhật ảnh chụp thực tế lớp học khi có ảnh.
 
 ---

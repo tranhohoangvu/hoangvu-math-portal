@@ -50,12 +50,12 @@ hoangvu-math-portal/
 │   ├── favicon.svg                     # Vector favicon brand icon
 │   ├── og.jpg                          # OpenGraph social share card image
 │   └── images/                         # Curated photography & branding images
-│       ├── chalkboard.jpg              # Mathematical formulas on green chalkboard
-│       ├── classroom.jpg               # Sunlight classroom hero background
-│       ├── co-hoa.jpg                  # Portrait of Lead Mathematics Teacher
-│       ├── desk.jpg                    # Wood study desk with books & notebook
-│       ├── emblem.jpg                  # Golden academic compass & compass seal
-│       └── house.jpg                   # Center building facility & study space
+│       ├── chalkboard.webp             # Mathematical formulas on green chalkboard
+│       ├── classroom.webp              # Sunlight classroom hero background
+│       ├── co-hoa.webp                 # Portrait of Lead Mathematics Teacher
+│       ├── co-hoa-avatar.webp          # Avatar thumbnail of Lead Mathematics Teacher
+│       ├── house.webp                  # Center building facility & study space
+│       └── zalo-qr.svg                 # Static Zalo QR code vector
 ├── src/                                # Application source code
 │   ├── components/                     # Reusable React UI components
 │   │   ├── ui/                         # Atomic UI primitives (Design System)
@@ -68,6 +68,7 @@ hoangvu-math-portal/
 │   │   ├── footer.tsx                  # Semantic footer with navigation links & directions
 │   │   ├── logo.tsx                    # Brand vector typography component with serif badge
 │   │   ├── nav.tsx                     # Sticky navbar with prominent gold CTA button & mobile drawer
+│   │   ├── reveal.tsx                  # Lightweight IntersectionObserver scroll-reveal wrapper
 │   │   └── today-problem.tsx           # Interactive client-side daily math practice widget
 │   ├── lib/                            # Core configuration, schemas, and shared utilities
 │   │   ├── error-component.tsx         # Global error fallback boundary for TanStack Router
