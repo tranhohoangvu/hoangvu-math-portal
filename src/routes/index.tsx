@@ -1,10 +1,10 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   BookOpen,
   Calendar,
   CheckCircle2,
-  Clock,
   MapPin,
   MessageCircle,
   Phone,
@@ -18,11 +18,18 @@ import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { TodayProblem } from "@/components/today-problem";
 import { Button } from "@/components/ui/button";
-import { FAQS, HOURS, PROGRAMS, SCHEDULE_NOTE, SITE, TEACHER_INFO } from "@/lib/site";
+import { FAQS, PROGRAMS, SCHEDULE_NOTE, SITE, TEACHER_INFO, TESTIMONIALS } from "@/lib/site";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
+  const [selectedProgram, setSelectedProgram] = useState("");
+
+  function handleSelectProgram(programTitle: string) {
+    setSelectedProgram(programTitle);
+    document.getElementById("dang-ky")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
     <div className="min-h-dvh">
       <Nav />
@@ -30,9 +37,10 @@ function Home() {
       <GoldRibbon />
       <Why />
       <Teacher />
-      <Programs />
+      <Programs onSelectProgram={handleSelectProgram} />
       <TodayProblem />
-      <EnrollSection />
+      <Testimonials />
+      <EnrollSection selectedProgram={selectedProgram} />
       <Place />
       <Footer />
       <FloatingContact />
@@ -44,8 +52,10 @@ function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-navy-deep text-cream">
       <img
-        src="/images/classroom.jpg"
+        src="/images/classroom.webp"
         alt="Phòng học Toán buổi chiều, bàn gỗ và bảng xanh"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 size-full object-cover opacity-35"
       />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,31,69,0.95)_0%,rgba(8,31,69,0.82)_55%,rgba(8,31,69,0.5)_100%)]" />
@@ -116,8 +126,9 @@ function Hero() {
           <div className="flex items-center gap-4">
             <div className="relative size-16 shrink-0 overflow-hidden rounded-full ring-2 ring-gold shadow-md">
               <img
-                src="/images/co-hoa.jpg"
+                src="/images/co-hoa-avatar.webp"
                 alt="Cô Hoa"
+                decoding="async"
                 className="size-full object-cover"
               />
               <span className="absolute bottom-0 right-0 size-3.5 rounded-full bg-emerald-500 ring-2 ring-navy-deep" />
@@ -298,8 +309,10 @@ function Teacher() {
           <div className="lg:col-span-5 space-y-6">
             <div className="relative group overflow-hidden rounded-2xl border-2 border-gold/40 shadow-2xl shadow-navy-deep/70 transition-all duration-300 hover:border-gold hover:shadow-[0_20px_50px_rgba(196,150,26,0.2)]">
               <img
-                src="/images/co-hoa.jpg"
+                src="/images/co-hoa.webp"
                 alt="Cô Hoa - Giáo viên Toán Trường TH & THCS Hoàng Văn Thụ, dạy bồi dưỡng tại Trung tâm Trần Hoàng Vũ"
+                loading="lazy"
+                decoding="async"
                 className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-108"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/25 to-transparent" />
@@ -425,7 +438,11 @@ function Teacher() {
   );
 }
 
-function Programs() {
+function Programs({
+  onSelectProgram,
+}: {
+  onSelectProgram: (programTitle: string) => void;
+}) {
   return (
     <section id="chuong-trinh" className="bg-paper scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
@@ -443,33 +460,39 @@ function Programs() {
           {PROGRAMS.map((p) => (
             <article
               key={p.id}
-              className="group relative overflow-hidden rounded-xl bg-cream p-6 shadow-[var(--shadow-card)] border border-line/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-gold/60"
+              className="group relative overflow-hidden rounded-xl bg-cream p-6 shadow-[var(--shadow-card)] border border-line/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_14px_34px_-10px_rgba(196,150,26,0.35)] hover:border-gold/70 flex flex-col justify-between"
             >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -right-1 -top-3 font-display text-6xl font-semibold text-navy/10 group-hover:text-gold/25 group-hover:scale-110 transition-all duration-300"
-              >
-                {p.grade}
-              </span>
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-                  {p.kicker}
-                </p>
-                <span className="text-[11px] font-medium text-navy/70 bg-paper px-2 py-0.5 rounded-full border border-line">
-                  Kèm sát từng em
+              <div>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-1 -top-3 font-display text-6xl font-semibold text-navy/10 group-hover:text-gold/25 group-hover:scale-110 transition-all duration-300"
+                >
+                  {p.grade}
                 </span>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+                    {p.kicker}
+                  </p>
+                  <span className="text-[11px] font-semibold text-navy bg-gold/15 px-2.5 py-0.5 rounded-full border border-gold/35">
+                    {p.badge}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-navy group-hover:text-navy-mid transition-colors">
+                  {p.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted text-justify">
+                  {p.body}
+                </p>
               </div>
-              <h3 className="mt-2 font-display text-2xl font-semibold text-navy group-hover:text-navy-mid transition-colors">
-                {p.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted text-justify">
-                {p.body}
-              </p>
               <div className="mt-4 pt-3 border-t border-line/60 flex items-center justify-between text-xs text-navy font-medium">
                 <span>Lớp nhỏ, số lượng ít</span>
-                <span className="text-gold font-semibold group-hover:translate-x-1.5 transition-transform duration-200">
-                  Chi tiết giáo án &rarr;
-                </span>
+                <button
+                  type="button"
+                  onClick={() => onSelectProgram(p.title)}
+                  className="text-gold font-semibold group-hover:translate-x-1 transition-transform duration-200 hover:underline"
+                >
+                  Đăng ký lớp này &rarr;
+                </button>
               </div>
             </article>
           ))}
@@ -479,7 +502,43 @@ function Programs() {
   );
 }
 
-function EnrollSection() {
+function Testimonials() {
+  return (
+    <section className="paper-grid bg-cream">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold">
+          Phản hồi từ phụ huynh
+        </p>
+        <h2 className="mt-2 max-w-xl font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+          Cảm nhận &amp; tiến bộ của học sinh
+        </h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {TESTIMONIALS.map((item) => (
+            <blockquote
+              key={item.author}
+              className="group flex flex-col justify-between rounded-xl bg-paper p-6 shadow-[var(--shadow-card)] border border-line/60 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-[0_14px_34px_-10px_rgba(196,150,26,0.28)]"
+            >
+              <div>
+                <Quote className="size-6 text-gold/50 mb-3" />
+                <p className="text-sm sm:text-[15px] leading-relaxed text-ink italic">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+              </div>
+              <footer className="mt-5 pt-4 border-t border-line/70">
+                <p className="font-display text-base font-semibold text-navy">
+                  {item.author}
+                </p>
+                <p className="text-xs text-ink-muted">{item.context}</p>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EnrollSection({ selectedProgram }: { selectedProgram?: string }) {
   return (
     <section id="dang-ky" className="bg-paper scroll-mt-20">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:py-20">
@@ -527,7 +586,7 @@ function EnrollSection() {
           </div>
         </div>
         <div className="lg:col-span-3">
-          <EnrollForm />
+          <EnrollForm selectedProgram={selectedProgram} />
         </div>
       </div>
     </section>
@@ -541,8 +600,10 @@ function Place() {
       className="relative isolate overflow-hidden bg-navy-deep text-cream scroll-mt-20"
     >
       <img
-        src="/images/house.jpg"
+        src="/images/house.webp"
         alt="Nhà mái ngói ở Tây Nguyên, nơi đặt Trung tâm Bồi dưỡng Kiến thức Trần Hoàng Vũ"
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 size-full object-cover opacity-25"
       />
       <div className="absolute inset-0 bg-navy-deep/80" />

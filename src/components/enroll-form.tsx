@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   Check,
   Clock,
@@ -47,10 +47,16 @@ const empty: Draft = {
   note: "",
 };
 
-export function EnrollForm() {
+export function EnrollForm({ selectedProgram }: { selectedProgram?: string }) {
   const [draft, setDraft] = useState<Draft>(empty);
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (selectedProgram) {
+      setDraft((prev) => ({ ...prev, program: selectedProgram }));
+    }
+  }, [selectedProgram]);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
